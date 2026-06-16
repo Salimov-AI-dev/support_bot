@@ -70,8 +70,8 @@ async def start_handler(message: Message) -> None:
         return
 
     await message.answer(
-        "Здравствуйте! Это бот поддержки канала.\n"
-        "Напишите ваше сообщение, и оно будет передано администрации."
+        "Hello! This is the channel's support bot.\n"
+        "Type your message, and it will be forwarded to the administration."
     )
 
 
@@ -89,7 +89,7 @@ async def admin_reply_handler(message: Message, bot: Bot) -> None:
 
     try:
         # Сначала уведомляем пользователя, что это ответ администрации
-        await bot.send_message(target_user_id, "Сообщение от администрации")
+        await bot.send_message(target_user_id, "Message from the administration:")
 
         # Затем копируем ответ админа (текст, фото, видео, документ и т.д.)
         await bot.copy_message(
@@ -153,18 +153,18 @@ async def user_message_handler(message: Message, bot: Bot) -> None:
         )
         remember_user_message(info_message.message_id, user_id)
 
-        await message.answer("Ваше сообщение отправлено администрации. Спасибо!")
+        await message.answer("Your message has been sent to the administration. Thank you!")
     except TelegramForbiddenError:
         logger.error("Бот не может написать администратору (возможно, чат не начат).")
         await message.answer(
-            "Сейчас не удалось связаться с администрацией. Попробуйте позже."
+            "We were unable to contact the administration at the moment. Please try again later.."
         )
     except TelegramBadRequest as error:
         logger.error("Ошибка Telegram при пересылке админу: %s", error)
-        await message.answer("Ошибка при отправке сообщения. Попробуйте чуть позже.")
+        await message.answer("Error sending the message. Please try again later.")
     except Exception as error:
         logger.exception("Неизвестная ошибка при пересылке админу: %s", error)
-        await message.answer("Произошла непредвиденная ошибка. Попробуйте позже.")
+        await message.answer("An unexpected error occurred. Please try again later.")
 
 
 async def main() -> None:
